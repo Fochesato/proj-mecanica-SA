@@ -71,19 +71,11 @@ public class ClienteView {
     if (clientes.isEmpty()) {
         System.out.println("Nenhum cliente cadastrado.");
         return;
+    } else {
+        clientes.forEach(System.out::println);
     }
 
-    System.out.println("+------+---------------------------+-----------------+");
-    System.out.printf("| %-4s | %-25s | %-15s |%n",
-            "ID", "Nome", "Telefone");
-    System.out.println("+------+---------------------------+-----------------+");
-
-    for (Cliente cliente : clientes) {
-        System.out.printf("| %-4d | %-25.25s | %-15.15s |%n",
-                cliente.getId_cliente(),
-                cliente.getNome(),
-                cliente.getTelefone());
-    }
+    
 
     System.out.println("+------+---------------------------+-----------------+");
     System.out.println("Total de clientes: " + clientes.size());

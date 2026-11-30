@@ -65,5 +65,12 @@ public class Veiculo {
         this.id_cliente = id_cliente;
     }
 
-    
+    @Override 
+    public String toString() {
+        return "ID do veículo: " + id_veiculo +
+                ", ID do cliente: " + id_cliente +
+                ", Placa: " + placa +
+                ", Modelo: " + modelo +
+                ", Ano: " + ano;
+    }
 }

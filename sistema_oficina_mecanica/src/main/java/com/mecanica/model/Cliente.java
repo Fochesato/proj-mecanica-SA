@@ -5,7 +5,7 @@ public class Cliente {
     private String nome;
     private String telefone;
 
-    public Cliente(){
+    public Cliente() {
 
     };
 
@@ -44,6 +44,11 @@ public class Cliente {
         this.telefone = telefone;
     }
 
-    
+    @Override
+    public String toString() {
+        return "ID do cliente: " + id_cliente +
+                ", Nome: " + nome +
+                ", Telefone: " + telefone;
+    }
 
 }
