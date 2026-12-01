@@ -14,7 +14,7 @@ public class ServicoDAO {
     
     // C - CRUD (Create)
     public void salvar(Servico servico) throws SQLException{
-        String sql = "INSERT INTO servico(descricao, preco) values (?,?)";
+        String sql = "INSERT INTO servico(descricao, preco_mao_obra) values (?,?)";
         try (Connection conn = ConnectionFactory.getConnection();
             PreparedStatement stmt = conn.prepareStatement(sql, Statement.RETURN_GENERATED_KEYS)){
                 stmt.setString(1,servico.getDescricao());
@@ -41,7 +41,7 @@ public class ServicoDAO {
                     Servico s = new Servico(
                         rs.getInt("id_servico"),
                         rs.getString("descricao"),
-                        rs.getDouble("preco")
+                        rs.getDouble("preco_mao_obra")
                     );
                     servicos.add(s);
                 }
@@ -60,7 +60,7 @@ public class ServicoDAO {
                         return new Servico(
                             rs.getInt("id_servico"),
                             rs.getString("descricao"),
-                            rs.getDouble("preco")
+                            rs.getDouble("preco_mao_obra")
                         );
                     }
                 }
@@ -71,7 +71,7 @@ public class ServicoDAO {
 
     // U - CRUD (Update)
     public boolean atualizarRegistro(Servico servico) throws SQLException{
-        String sql = "UPDATE servico set descricao = ?, preco = ? where id_servico = ?";
+        String sql = "UPDATE servico set descricao = ?, preco_mao_obra = ? where id_servico = ?";
         try(Connection conn = ConnectionFactory.getConnection();
             PreparedStatement stmt = conn.prepareStatement(sql)){
                 stmt.setString(1,servico.getDescricao());
@@ -83,17 +83,17 @@ public class ServicoDAO {
     }
 
     // D - CRUD (Delete)
-    public boolean excluir(int id_cliente) throws SQLException{
-        String sql = "DELETE FROM cliente where id_cliente = ?";
+    public boolean excluir(int id_servico) throws SQLException{
+        String sql = "DELETE FROM servico where id_servico = ?";
         try(Connection conn = ConnectionFactory.getConnection();
             PreparedStatement stmt = conn.prepareStatement(sql)){
-                stmt.setInt(1, id_cliente);
+                stmt.setInt(1, id_servico);
                 return stmt.executeUpdate()> 0;
         }
     }   
 
 
-    //
+
 
 
 }
