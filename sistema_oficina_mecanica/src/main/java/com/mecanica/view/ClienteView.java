@@ -10,9 +10,9 @@ public class ClienteView {
     private final ClienteController controller;
     private final Scanner scanner;
 
-    public ClienteView() {
+    public ClienteView(Scanner scanner) {
         this.controller = new ClienteController();
-        this.scanner = new Scanner(System.in);
+        this.scanner = scanner;
     }
 
     public void exibirMenu() {
@@ -26,7 +26,7 @@ public class ClienteView {
             System.out.println("3. Atualizar Cliente");
             System.out.println("4. Excluir Cliente");
             System.out.println("5. Buscar Cliente");
-            System.out.println("0. Sair");
+            System.out.println("0. Voltar ao Menu Principal");
             System.out.print("Escolha uma opção: ");
 
             try {
@@ -37,7 +37,7 @@ public class ClienteView {
                     case 3 -> atualizar();
                     case 4 -> excluir();
                     case 5 -> buscarPorId();
-                    case 0 -> System.out.println("Saindo do sistema...");
+                    case 0 -> System.out.println("Voltando ao menu principal...");
                     default -> System.out.println("Opção inválida! Tente novamente.");
                 }
             } catch (NumberFormatException e) {

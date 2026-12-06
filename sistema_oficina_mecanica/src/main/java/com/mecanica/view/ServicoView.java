@@ -12,9 +12,9 @@ public class ServicoView {
     private final ServicoController servicoController;
     private final Scanner scanner;
 
-    public ServicoView() {
+    public ServicoView(Scanner scanner) {
         this.servicoController = new ServicoController();
-        this.scanner = new Scanner(System.in);
+        this.scanner = scanner;
     }
 
     public void exibirMenu() {
@@ -27,7 +27,7 @@ public class ServicoView {
             System.out.println("3 - Buscar serviço");
             System.out.println("4 - Atualizar serviço");
             System.out.println("5 - Excluir serviço");
-            System.out.println("0 - Voltar");
+            System.out.println("0 - Voltar ao Menu Principal");
             System.out.print("Escolha uma opção: ");
 
             try {
@@ -39,7 +39,7 @@ public class ServicoView {
                     case 3 -> buscarServico();
                     case 4 -> atualizarServico();
                     case 5 -> excluirServico();
-                    case 0 -> System.out.println("Voltando...");
+                    case 0 -> System.out.println("Voltando ao menu principal...");
                     default -> System.out.println("Opção inválida.");
                 }
 

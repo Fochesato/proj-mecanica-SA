@@ -5,16 +5,14 @@ import java.util.Scanner;
 
 import com.mecanica.controller.VeiculoController;
 import com.mecanica.model.Veiculo;
-import com.mecanica.controller.ClienteController;
-import com.mecanica.model.Cliente;
 
 public class VeiculoView {
     private final VeiculoController controller;
     private final Scanner scanner;
 
-    public VeiculoView() {
+    public VeiculoView(Scanner scanner) {
         this.controller = new VeiculoController();
-        this.scanner = new Scanner(System.in);
+        this.scanner = scanner;
     }
 
     public void exibirMenu() {
@@ -29,7 +27,7 @@ public class VeiculoView {
             System.out.println("4. Excluir Veículo");
             System.out.println("5. Buscar Veículo");
             System.out.println("6. Buscar Veículo por Placa");
-            System.out.println("0. Sair");
+            System.out.println("0. Voltar ao Menu Principal");
             System.out.print("Escolha uma opção: ");
 
             try {
@@ -41,7 +39,7 @@ public class VeiculoView {
                     case 4 -> excluir();
                     case 5 -> buscarPorId();
                     case 6 -> buscarPorPlaca();
-                    case 0 -> System.out.println("Saindo do sistema...");
+                    case 0 -> System.out.println("Voltando ao menu principal...");
                     default -> System.out.println("Opção inválida! Tente novamente.");
                 }
             } catch (NumberFormatException e) {
