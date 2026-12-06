@@ -14,8 +14,10 @@ public class ServicoController {
     }
 
     public void cadastrarServico(String descricao, Double preco) throws SQLException {
-        Servico servico = new Servico(descricao, preco);
+        validarDescricao(descricao);
         validarPreco(preco);
+
+        Servico servico = new Servico(descricao, preco);
         servicoDAO.salvar(servico);
     }
 
@@ -24,22 +26,45 @@ public class ServicoController {
     }
 
     public Servico buscarServico(int id_servico) throws SQLException {
+        validarId(id_servico);
         return servicoDAO.buscarPorId(id_servico);
     }
 
     public boolean atualizarServico(int id_servico, String descricao, Double preco) throws SQLException {
-        Servico servico = new Servico(id_servico, descricao, preco);
+        validarId(id_servico);
+        validarDescricao(descricao);
         validarPreco(preco);
+
+        Servico servico = new Servico(id_servico, descricao, preco);
         return servicoDAO.atualizarRegistro(servico);
     }
 
     public boolean deletarServico(int id_servico) throws SQLException {
+        validarId(id_servico);
         return servicoDAO.excluir(id_servico);
     }
 
     private void validarPreco(Double preco) {
         if (preco == null || !Double.isFinite(preco) || preco < 0) {
-            throw new IllegalArgumentException("Preço inválido. Informe um valor maior ou igual a zero.");
+            throw new IllegalArgumentException(
+                "Preço inválido. Informe um valor maior ou igual a zero."
+            );
+        }
+    }
+
+    private void validarDescricao(String descricao) {
+        if (descricao == null || descricao.isBlank()) {
+            throw new IllegalArgumentException(
+                "A descrição do serviço não pode ser vazia."
+            );
+        }
+    }
+
+    private void validarId(int id_servico) {
+        if (id_servico <= 0) {
+            throw new IllegalArgumentException(
+                "ID do serviço inválido."
+            );
         }
     }
 }
